@@ -1,0 +1,225 @@
+/* --- RESET & BASE STYLES --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: #f0f4f8;
+    color: #2d3748;
+    line-height: 1.6;
+    padding: 30px 20px;
+}
+
+/* --- UTILITY & TYPOGRAPHY --- */
+h2 {
+    color: #0b3c5d;
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+h3 {
+    color: #328cc1;
+    font-size: 1.3rem;
+    font-weight: 600;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #e2e8f0;
+    padding-bottom: 8px;
+}
+
+p {
+    color: #718096;
+    margin-bottom: 20px;
+}
+
+a {
+    color: #328cc1;
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.2s ease;
+}
+
+a:hover {
+    color: #0b3c5d;
+    text-decoration: underline;
+}
+
+/* --- HALAMAN NAVIGASI UTAMA (index.html) --- */
+.menu-container {
+    max-width: 500px;
+    margin: 80px auto;
+    background: #ffffff;
+    padding: 40px;
+    border-radius: 16px;
+    text-align: center;
+    box-shadow: 0 10px 25px rgba(0, 52, 102, 0.1);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+}
+
+.menu-container h2 {
+    margin-bottom: 15px;
+}
+
+.menu-container a {
+    display: block;
+    margin: 15px 0;
+    padding: 14px 20px;
+    background: linear-gradient(135deg, #0b3c5d 0%, #328cc1 100%);
+    color: #ffffff;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-shadow: 0 4px 12px rgba(50, 140, 193, 0.2);
+    transition: transform 0.2s, box-shadow 0.2s;
+    text-decoration: none;
+}
+
+.menu-container a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(11, 60, 93, 0.3);
+    color: #fff;
+}
+/* --- PERBAIKAN FORM AGAR LEBIH CANTIK & TIDAK TERLALU LEBAR --- */
+.form-box {
+    background: #ffffff;
+    padding: 30px;
+    margin-top: 40px;
+    margin-bottom: 40px;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    border: 1px solid #e2e8f0;
+    max-width: 600px; /* Membatasi lebar form agar tidak memanjang penuh ke kanan */
+}
+
+.form-box form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px; /* Memberikan jarak konsisten antar input */
+}
+
+.form-box label {
+    font-size: 0.85rem;
+    color: #4a5568;
+    margin-bottom: -4px;
+    font-weight: 700;
+}
+
+.form-box input, .form-box select {
+    width: 100%;
+    max-width: 100%; /* Memenuhi kotak form-box yang sudah dibatasi */
+    padding: 12px 16px;
+    border: 1px solid #cbd5e0;
+    border-radius: 8px;
+    background-color: #f8fafc;
+    font-size: 0.95rem;
+    color: #2d3748;
+    transition: all 0.2s ease;
+}
+
+/* Efek saat input diklik/fokus */
+.form-box input:focus, .form-box select:focus {
+    border-color: #328cc1;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(50, 140, 193, 0.15);
+    outline: none;
+}
+
+/* Tombol Submit di Form */
+.form-box button[type="submit"] {
+    margin-top: 10px;
+    padding: 12px;
+    background: linear-gradient(135deg, #28a745 0%, #218838 100%);
+    color: white;
+    font-size: 1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    box-shadow: 0 4px 10px rgba(40, 167, 69, 0.2);
+}
+
+/* --- DATA TABLE --- */
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    margin: 25px 0;
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.02), 0 1px 3px rgba(0, 0, 0, 0.05);
+}
+
+th {
+    background-color: #0b3c5d;
+    color: #ffffff;
+    font-weight: 600;
+    font-size: 0.9rem;
+    padding: 16px 20px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    padding: 16px 20px;
+    border-bottom: 1px solid #edf2f7;
+    font-size: 0.95rem;
+    vertical-align: middle;
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f7fafc;
+}
+
+/* --- BUTTONS --- */
+button {
+    padding: 10px 24px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    border-radius: 8px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+button[type="submit"] {
+    background: #28a745;
+    color: white;
+}
+
+button[type="submit"]:hover {
+    background: #218838;
+    box-shadow: 0 4px 12px rgba(40, 167, 69, 0.2);
+}
+
+fieldset button {
+    background: #718096;
+    color: white;
+}
+
+fieldset button:hover {
+    background: #4a5568;
+}
+
+/* --- TRACKING DETAIL BOX --- */
+.detail-paket {
+    background: #ebf8ff;
+    padding: 20px;
+    border-left: 4px solid #328cc1;
+    border-radius: 0 8px 8px 0;
+    margin-top: 15px;
+}
+
+.detail-paket h4 {
+    color: #2b6cb0;
+    margin-bottom: 10px;
+}
+
+.detail-paket ul {
+    margin-left: 20px;
+    margin-bottom: 10px;
+}

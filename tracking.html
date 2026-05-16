@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>SITTA - Tracking DO</title>
+    <script src="https://cdn.jsdelivr.net/npm/vue@2.7.14/dist/vue.js"></script>
+    <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+    <div id="app">
+        <h2>Tracking Delivery Order (DO)</h2>
+        <p><a href="index.html">← Kembali ke Navigasi</a></p>
+
+        <div class="box">
+            <h3>Input Delivery Order Baru</h3>
+            
+            <label>Nomor DO (Otomatis):</label>
+            <input type="text" :value="generatedDONumber" disabled style="background: #e9ecef; color: #718096;">
+
+            <label>NIM Mahasiswa:</label>
+            <input type="text" v-model="newDO.nim" placeholder="Masukkan NIM (Manual)">
+
+            <label>Nama Mahasiswa:</label>
+            <input type="text" v-model="newDO.nama" placeholder="Masukkan Nama (Manual)">
+
+            <label>Ekspedisi:</label>
+            <select v-model="newDO.ekspedisi">
+                <option value="">-- Pilih Ekspedisi --</option>
+                <option v-for="exp in pengirimanList" :key="exp.kode" :value="exp.nama">{{ exp.nama }}</option>
+            </select>
+
+            <label>Paket Bahan Ajar:</label>
+            <select v-model="selectedPaketKode">
+                <option value="">-- Pilih Paket --</option>
+                <option v-for="p in paket" :key="p.kode" :value="p.kode">{{ p.nama }}</option>
+            </select>
+
+            <div v-if="selectedPaketDetail" class="detail-paket">
+                <h4>Detail Isi Paket:</h4>
+                <ul>
+                    <li v-for="isi in selectedPaketDetail.isi" :key="isi">{{ isi }}</li>
+                </ul>
+                <p><strong>Total Harga:</strong> Rp {{ selectedPaketDetail.harga.toLocaleString() }}</p>
+            </div>
+
+            <button @click="simpanDO" style="margin-top: 15px; background: #28a745; color: white;">
+                Simpan Transaksi Tracking
+            </button>
+        </div>
+
+        <div class="box">
+            <h3>Daftar Riwayat Delivery Order (DO)</h3>
+            <table v-if="daftarDO.length > 0">
+                <thead>
+                    <tr>
+                        <th>No. DO</th>
+                        <th>NIM</th>
+                        <th>Nama</th>
+                        <th>Ekspedisi</th>
+                        <th>Paket</th>
+                        <th>Tanggal Kirim</th>
+                        <th>Total Harga</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr v-for="item in daftarDO" :key="item.noDO">
+                        <td><strong>{{ item.noDO }}</strong></td>
+                        <td>{{ item.nim }}</td>
+                        <td>{{ item.nama }}</td>
+                        <td>{{ item.ekspedisi }}</td>
+                        <td>{{ item.paketNama }}</td>
+                        <td>{{ item.tanggalKirim }}</td>
+                        <td>Rp {{ item.harga.toLocaleString() }}</td>
+                    </tr>
+                </tbody>
+            </table>
+            <p v-else style="text-align: center; color: #718096; padding: 20px;">
+                Belum ada data transaksi Delivery Order yang disimpan.
+            </p>
+        </div>
+
+    </div> <script src="js/tracking-app.js"></script>
+</body>
+</html>
